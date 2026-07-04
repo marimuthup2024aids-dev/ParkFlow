@@ -1,0 +1,117 @@
+// ============================================================
+//  AnimatedBackground.scss
+//  Sachin Cricket Company
+//  Floating glowing particle system – dark navy theme
+//  Uses SCSS loops, variables, and keyframe animation
+// ============================================================
+
+// ---------- Variables ----------
+$particle-count : 120;
+$bg-dark         : #021027;
+$glow-cyan       : #00e5ff;
+$glow-blue       : #0066ff;
+$glow-soft       : #00bfff;
+
+// ---------- Mixins ----------
+@mixin glow($color, $size) {
+  box-shadow:
+    0 0 #{$size}px $color,
+    0 0 #{$size * 2}px rgba($color, 0.4),
+    0 0 #{$size * 3}px rgba($color, 0.15);
+}
+
+// ---------- Wrapper ----------
+.animated-bg {
+  position     : fixed;
+  inset        : 0;
+  // z-index sits ABOVE bg-slides (z:0) but BELOW content (z:10)
+  z-index      : 4;
+  overflow     : hidden;
+  // Transparent — background images from slides show through
+  background   : transparent;
+  pointer-events: none;
+
+  // No extra overlays needed — slides handle the gradient
+  &::before { display: none; }
+  &::after  { display: none; }
+}
+
+// ---------- Particle Container ----------
+.particles {
+  position   : absolute;
+  inset      : 0;
+  z-index    : 2;
+  overflow   : hidden;
+}
+
+// ---------- Individual Particle ----------
+.particle {
+  position      : absolute;
+  border-radius : 50%;
+  pointer-events: none;
+  will-change   : transform, opacity;
+}
+
+// ---------- Generate particles with SCSS loop ----------
+@for $i from 1 through $particle-count {
+  // Pseudo-random values using $i
+  $x-pos    : ($i * 137) % 101;                        // 0 – 100 (left %)
+  $size-raw : (($i * 23) % 4) + 1;                     // 1 – 4px
+  $size     : #{$size-raw}px;
+  $duration : (($i * 17) % 18) + 10 + s;               // 10s – 27s
+  $delay    : -(($i * 11) % 20) + s;                   // staggered start
+  $opacity  : (($i * 7)  % 6)  * 0.1 + 0.25;          // 0.25 – 0.75
+
+  // Alternate cyan / blue / white glow color
+  $color: $glow-cyan;
+  @if $i % 3 == 1 { $color: $glow-blue; }
+  @if $i % 3 == 2 { $color: $glow-soft; }
+
+  // Large particles get a stronger glow
+  $glow-size: 5;
+  @if $size-raw >= 3 { $glow-size: 8; }
+
+  .particle:nth-child(#{$i}) {
+    left            : #{$x-pos + '%'};
+    bottom          : -10px;
+    width           : $size;
+    height          : $size;
+    background      : $color;
+    opacity         : $opacity;
+    box-shadow      :
+      0 0 #{$glow-size}px $color,
+      0 0 #{$glow-size * 2}px rgba($color, 0.35);
+    animation       : floatUp #{$duration} #{$delay} ease-in infinite;
+
+    // Vary horizontal drift per particle
+    $drift: (($i * 31) % 80) - 40;  // -40px to +40px
+    --drift: #{$drift}px;
+  }
+}
+
+// ---------- Keyframes ----------
+@keyframes floatUp {
+  0% {
+    transform : translateY(0) translateX(0) scale(1);
+    opacity   : 0;
+  }
+  10% {
+    opacity   : var(--opacity, 0.6);
+  }
+  50% {
+    transform : translateY(-50vh) translateX(calc(var(--drift, 20px) * 0.5)) scale(1.1);
+  }
+  90% {
+    opacity   : 0.15;
+  }
+  100% {
+    transform : translateY(-105vh) translateX(var(--drift, 20px)) scale(0.8);
+    opacity   : 0;
+  }
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 1;   }
+  100% { opacity: 0.7; }
+}

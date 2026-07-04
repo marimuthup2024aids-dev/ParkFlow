@@ -1,0 +1,62 @@
+/* ============================================================
+   Global Reset & Base Styles
+   Sachin Cricket Company
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  background: #021027;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default button styles */
+button {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: none;
+}
+
+/* Remove default anchor styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #021027;
+}
+::-webkit-scrollbar-thumb {
+  background: #00e5ff44;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff88;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+  color: #fff;
+}

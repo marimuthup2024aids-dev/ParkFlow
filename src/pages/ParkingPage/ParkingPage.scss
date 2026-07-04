@@ -1,0 +1,762 @@
+// ============================================================
+//  ParkingPage.scss — Sachin Hospital Smart Parking
+// ============================================================
+
+$dark   : #0f172a;
+$blue   : #2563eb;
+$white  : #ffffff;
+$bg     : #f1f5f9;
+$border : #e2e8f0;
+$muted  : #94a3b8;
+$text   : #0f172a;
+$card   : #ffffff;
+
+// ── Page root ─────────────────────────────────────────────────
+.pk-page {
+  min-height  : 100vh;
+  background  : $bg;
+  font-family : 'Inter', 'Poppins', sans-serif;
+}
+
+// ── Hero banner ───────────────────────────────────────────────
+.pk-hero {
+  position   : relative;
+  height     : 280px;
+  overflow   : hidden;
+  display    : flex;
+  align-items: flex-end;
+
+  @media (max-width: 640px) { height: 220px; }
+}
+
+.pk-hero-img {
+  position           : absolute;
+  inset              : 0;
+  background-image   : url('https://images.pond5.com/attractive-background-footage-086592526_iconl.jpeg');
+  background-size    : cover;
+  background-position: center 40%;
+  animation          : heroZoom 18s ease-in-out infinite alternate;
+  z-index            : 0;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1);    }
+  to   { transform: scale(1.06); }
+}
+
+.pk-hero-overlay {
+  position  : absolute;
+  inset     : 0;
+  background: linear-gradient(
+    160deg,
+    rgba(2, 6, 23, 0.88) 0%,
+    rgba(15, 40, 100, 0.70) 50%,
+    rgba(2, 6, 23, 0.92) 100%
+  );
+  z-index   : 1;
+}
+
+.pk-hero-content {
+  position        : relative;
+  z-index         : 2;
+  width           : 100%;
+  max-width       : 1280px;
+  margin          : 0 auto;
+  padding         : 0 2rem 2rem;
+  display         : flex;
+  align-items     : flex-end;
+  justify-content : space-between;
+  gap             : 1rem;
+  flex-wrap       : wrap;
+}
+
+.pk-back-btn {
+  position    : absolute;
+  top         : -200px;
+  left        : 0;
+  display     : inline-flex;
+  align-items : center;
+  gap         : 6px;
+  background  : rgba(255,255,255,0.12);
+  border      : 1px solid rgba(255,255,255,0.20);
+  border-radius: 99px;
+  padding     : 0.35rem 1rem;
+  font-size   : 0.78rem;
+  font-weight : 600;
+  color       : rgba(255,255,255,0.80);
+  cursor      : pointer;
+  transition  : all 0.2s;
+  backdrop-filter: blur(8px);
+
+  &:hover { background: rgba(255,255,255,0.22); color: $white; }
+}
+
+// Reposition back btn to top-left of hero
+.pk-hero { position: relative; }
+.pk-back-btn {
+  position : absolute;
+  top      : 1rem;
+  left     : 2rem;
+  z-index  : 10;
+}
+
+.pk-hero-text { flex: 1; }
+
+.pk-hero-badge {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : 6px;
+  background    : rgba(37,99,235,0.25);
+  border        : 1px solid rgba(37,99,235,0.45);
+  border-radius : 99px;
+  padding       : 0.25rem 0.9rem;
+  font-size     : 0.7rem;
+  font-weight   : 700;
+  color         : #93c5fd;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom : 0.6rem;
+}
+
+.pk-hero-title {
+  font-family    : 'Montserrat', 'Inter', sans-serif;
+  font-weight    : 900;
+  font-size      : clamp(1.5rem, 3.5vw, 2.4rem);
+  color          : $white;
+  margin         : 0 0 0.3rem;
+  letter-spacing : -0.5px;
+  text-shadow    : 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.pk-hero-sub {
+  font-size : 0.85rem;
+  color     : rgba(255,255,255,0.55);
+  margin    : 0;
+}
+
+.pk-hero-stats {
+  display     : flex;
+  align-items : center;
+  gap         : 1.25rem;
+  background  : rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px);
+  border      : 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding     : 0.9rem 1.5rem;
+  flex-shrink : 0;
+
+  @media (max-width: 640px) { display: none; }
+}
+
+.pk-hs-item {
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  gap           : 2px;
+}
+
+.pk-hs-num {
+  font-family : 'Montserrat', sans-serif;
+  font-weight : 900;
+  font-size   : 1.6rem;
+  color       : $white;
+  line-height : 1;
+}
+
+.pk-hs-lbl {
+  font-size  : 0.65rem;
+  color      : rgba(255,255,255,0.50);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pk-hs-div {
+  width     : 1px;
+  height    : 36px;
+  background: rgba(255,255,255,0.18);
+}
+
+// ── Body ──────────────────────────────────────────────────────
+.pk-body {
+  max-width : 1280px;
+  margin    : 0 auto;
+  padding   : 2rem 1.5rem 4rem;
+  display   : flex;
+  flex-direction: column;
+  gap       : 1.75rem;
+}
+
+// ── Filter card ───────────────────────────────────────────────
+.pk-filter-card {
+  background    : $card;
+  border        : 1px solid $border;
+  border-radius : 16px;
+  padding       : 1.5rem 1.75rem;
+  box-shadow    : 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.05);
+}
+
+.pk-filter-title {
+  display     : flex;
+  align-items : center;
+  gap         : 8px;
+  font-weight : 700;
+  font-size   : 0.95rem;
+  color       : $text;
+  margin-bottom: 1.25rem;
+
+  svg { color: $blue; }
+}
+
+.pk-filter-grid {
+  display               : grid;
+  grid-template-columns : repeat(auto-fill, minmax(180px, 1fr));
+  gap                   : 1rem;
+  align-items           : end;
+}
+
+.pk-filter-field {
+  display       : flex;
+  flex-direction: column;
+  gap           : 0.4rem;
+
+  label {
+    display     : flex;
+    align-items : center;
+    gap         : 5px;
+    font-size   : 0.75rem;
+    font-weight : 600;
+    color       : #475569;
+
+    svg { font-size: 0.8rem; color: $blue; }
+  }
+}
+
+.pk-filter-actions {
+  display    : flex;
+  gap        : 0.6rem;
+  align-items: flex-end;
+  padding-top: 1.15rem;
+}
+
+// ── Summary grid ──────────────────────────────────────────────
+.pk-summary-grid {
+  display               : grid;
+  grid-template-columns : repeat(auto-fill, minmax(160px, 1fr));
+  gap                   : 1rem;
+}
+
+.pk-sum-card {
+  background    : $card;
+  border        : 1px solid $border;
+  border-radius : 14px;
+  padding       : 1.1rem 1.25rem;
+  display       : flex;
+  align-items   : center;
+  gap           : 0.9rem;
+  position      : relative;
+  overflow      : hidden;
+  transition    : transform 0.22s, box-shadow 0.22s;
+  cursor        : default;
+
+  &:hover {
+    transform  : translateY(-3px);
+    box-shadow : 0 8px 28px rgba(15,23,42,0.10);
+  }
+
+  // Left accent bar
+  &::before {
+    content      : '';
+    position     : absolute;
+    left         : 0; top: 0; bottom: 0;
+    width        : 4px;
+    background   : var(--sc-color);
+    border-radius: 4px 0 0 4px;
+  }
+}
+
+.pk-sum-icon {
+  width           : 42px;
+  height          : 42px;
+  border-radius   : 12px;
+  background      : var(--sc-bg);
+  color           : var(--sc-color);
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  font-size       : 1.2rem;
+  flex-shrink     : 0;
+}
+
+.pk-sum-info {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+  flex          : 1;
+}
+
+.pk-sum-value {
+  font-family : 'Montserrat', sans-serif;
+  font-weight : 900;
+  font-size   : 1.5rem;
+  color       : $text;
+  line-height : 1;
+}
+
+.pk-sum-label {
+  font-size  : 0.7rem;
+  font-weight: 600;
+  color      : $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pk-sum-bar {
+  position     : absolute;
+  bottom       : 0; left: 4px; right: 0;
+  height       : 3px;
+  background   : rgba(0,0,0,0.05);
+  border-radius: 0 0 14px 0;
+}
+
+.pk-sum-bar-fill {
+  height     : 100%;
+  width      : 60%;
+  background : var(--sc-color);
+  border-radius: 99px;
+  opacity    : 0.5;
+}
+
+// ── Map wrapper ───────────────────────────────────────────────
+.pk-map-wrap {
+  display : flex;
+  gap     : 1.5rem;
+  align-items: flex-start;
+
+  @media (max-width: 900px) { flex-direction: column; }
+}
+
+// ── Map card ──────────────────────────────────────────────────
+.pk-map-card {
+  flex          : 1;
+  background    : $card;
+  border        : 1px solid $border;
+  border-radius : 16px;
+  overflow      : hidden;
+  box-shadow    : 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.05);
+}
+
+.pk-map-header {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  padding         : 1.1rem 1.5rem;
+  border-bottom   : 1px solid $border;
+  background      : linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+
+  h3 {
+    display     : flex;
+    align-items : center;
+    gap         : 7px;
+    font-size   : 0.95rem;
+    font-weight : 700;
+    color       : $white;
+    margin      : 0;
+  }
+}
+
+.pk-map-hint {
+  font-size  : 0.72rem;
+  color      : rgba(255,255,255,0.45);
+  font-weight: 500;
+}
+
+// ── Map interior ──────────────────────────────────────────────
+.pk-map {
+  padding    : 1.25rem;
+  background : #f8fafc;
+  display    : flex;
+  flex-direction: column;
+  gap        : 0;
+  overflow-x : auto;
+  min-width  : 0;
+}
+
+// Top / bottom road
+.pk-road {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  background      : #1e293b;
+  border-radius   : 8px;
+  padding         : 0.45rem 1rem;
+  margin-bottom   : 0.75rem;
+  gap             : 1rem;
+}
+
+.pk-road-bottom {
+  margin-top    : 0.75rem;
+  margin-bottom : 0;
+  justify-content: center;
+}
+
+.pk-entry-exit {
+  display     : flex;
+  align-items : center;
+  gap         : 5px;
+  font-size   : 0.65rem;
+  font-weight : 800;
+  letter-spacing: 0.12em;
+  padding     : 0.25rem 0.75rem;
+  border-radius: 99px;
+
+  &.entry {
+    background : rgba(34,197,94,0.20);
+    color      : #86efac;
+    border     : 1px solid rgba(34,197,94,0.35);
+  }
+  &.exit {
+    background : rgba(239,68,68,0.20);
+    color      : #fca5a5;
+    border     : 1px solid rgba(239,68,68,0.35);
+  }
+}
+
+.pk-road-label {
+  font-size      : 0.6rem;
+  font-weight    : 700;
+  letter-spacing : 0.18em;
+  text-transform : uppercase;
+  color          : rgba(255,255,255,0.30);
+}
+
+// Zone row
+.pk-zone-row {
+  display       : flex;
+  flex-direction: column;
+  gap           : 0.4rem;
+  margin-bottom : 0.25rem;
+}
+
+.pk-zone-label {
+  font-size      : 0.65rem;
+  font-weight    : 800;
+  letter-spacing : 0.12em;
+  text-transform : uppercase;
+  color          : #64748b;
+  padding-left   : 0.25rem;
+}
+
+.pk-slots-block {
+  display       : flex;
+  flex-direction: column;
+  gap           : 0;
+}
+
+.pk-slots-row {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : 5px;
+  padding  : 0.4rem 0;
+}
+
+// Lane between two rows
+.pk-lane {
+  display         : flex;
+  align-items     : center;
+  gap             : 0.5rem;
+  padding         : 0.15rem 0.5rem;
+  background      : #e2e8f0;
+  border-radius   : 4px;
+  margin          : 2px 0;
+}
+
+.pk-lane-line {
+  flex       : 1;
+  height     : 2px;
+  background : repeating-linear-gradient(
+    90deg,
+    #94a3b8 0px, #94a3b8 8px,
+    transparent 8px, transparent 16px
+  );
+}
+
+.pk-lane-arrow {
+  font-size  : 0.7rem;
+  color      : #64748b;
+  font-weight: 700;
+}
+
+// Road between zones
+.pk-road-between {
+  height       : 18px;
+  background   : #1e293b;
+  border-radius: 4px;
+  margin       : 4px 0;
+  position     : relative;
+  overflow     : hidden;
+
+  &::after {
+    content    : '';
+    position   : absolute;
+    top        : 50%; left: 0; right: 0;
+    height     : 2px;
+    transform  : translateY(-50%);
+    background : repeating-linear-gradient(
+      90deg,
+      #f59e0b 0px, #f59e0b 20px,
+      transparent 20px, transparent 40px
+    );
+    opacity    : 0.5;
+  }
+}
+
+// ── Slot cell ─────────────────────────────────────────────────
+.pk-slot {
+  width           : 52px;
+  height          : 52px;
+  border-radius   : 8px;
+  border          : 2px solid var(--slot-color);
+  background      : var(--slot-bg);
+  display         : flex;
+  flex-direction  : column;
+  align-items     : center;
+  justify-content : center;
+  gap             : 2px;
+  cursor          : pointer;
+  transition      : transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  position        : relative;
+  flex-shrink     : 0;
+
+  &:hover {
+    transform  : scale(1.12);
+    box-shadow : 0 4px 14px rgba(0,0,0,0.15);
+    z-index    : 2;
+  }
+
+  &.pk-slot-selected {
+    transform  : scale(1.15);
+    box-shadow : 0 0 0 3px var(--slot-color), 0 4px 18px rgba(0,0,0,0.20);
+    z-index    : 3;
+  }
+
+  @media (max-width: 480px) { width: 42px; height: 42px; }
+}
+
+.pk-slot-id {
+  font-size  : 0.52rem;
+  font-weight: 800;
+  color      : var(--slot-color);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.pk-slot-icon {
+  font-size : 0.9rem;
+  color     : var(--slot-color);
+  line-height: 1;
+  display   : flex;
+}
+
+.pk-slot-free {
+  font-family : 'Montserrat', sans-serif;
+  font-weight : 900;
+  font-size   : 0.9rem;
+  color       : #16a34a;
+}
+
+// ── Legend ────────────────────────────────────────────────────
+.pk-legend {
+  display         : flex;
+  flex-wrap       : wrap;
+  gap             : 0.75rem 1.5rem;
+  padding         : 1rem 1.5rem;
+  border-top      : 1px solid $border;
+  background      : #f8fafc;
+}
+
+.pk-legend-item {
+  display     : flex;
+  align-items : center;
+  gap         : 6px;
+  font-size   : 0.75rem;
+  font-weight : 600;
+  color       : #475569;
+}
+
+.pk-legend-dot {
+  width        : 12px;
+  height       : 12px;
+  border-radius: 3px;
+  flex-shrink  : 0;
+}
+
+// ── Detail panel ──────────────────────────────────────────────
+.pk-panel {
+  width         : 320px;
+  flex-shrink   : 0;
+  background    : $card;
+  border        : 1px solid $border;
+  border-radius : 16px;
+  box-shadow    : 0 4px 24px rgba(15,23,42,0.10);
+  display       : flex;
+  flex-direction: column;
+  overflow      : hidden;
+  animation     : panelSlide 0.28s cubic-bezier(0.22,1,0.36,1) both;
+  position      : sticky;
+  top           : 1.5rem;
+
+  @media (max-width: 900px) { width: 100%; position: static; }
+}
+
+@keyframes panelSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+.pk-panel-header {
+  display         : flex;
+  align-items     : flex-start;
+  justify-content : space-between;
+  padding         : 1.1rem 1.25rem 0.9rem;
+  border-bottom   : 1px solid $border;
+  background      : linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+}
+
+.pk-panel-title {
+  display       : flex;
+  flex-direction: column;
+  gap           : 6px;
+}
+
+.pk-panel-slot-badge {
+  display       : inline-flex;
+  align-items   : center;
+  padding       : 0.25rem 0.85rem;
+  border-radius : 99px;
+  font-size     : 0.78rem;
+  font-weight   : 800;
+  letter-spacing: 0.04em;
+}
+
+.pk-panel-status {
+  display     : flex;
+  align-items : center;
+  gap         : 6px;
+  font-size   : 0.75rem;
+  font-weight : 700;
+}
+
+.pk-panel-dot {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 50%;
+  animation    : pulse 1.5s ease infinite;
+}
+
+.pk-panel-close {
+  background  : rgba(255,255,255,0.12);
+  border      : 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  color       : rgba(255,255,255,0.70);
+  cursor      : pointer;
+  padding     : 0.3rem;
+  display     : flex;
+  font-size   : 1rem;
+  transition  : all 0.18s;
+  flex-shrink : 0;
+
+  &:hover { background: rgba(255,255,255,0.22); color: $white; }
+}
+
+.pk-panel-body {
+  padding : 0.75rem 0;
+  flex    : 1;
+  overflow-y: auto;
+}
+
+.pk-panel-row {
+  display         : flex;
+  align-items     : center;
+  gap             : 0.75rem;
+  padding         : 0.6rem 1.25rem;
+  border-bottom   : 1px solid rgba(226,232,240,0.6);
+  transition      : background 0.15s;
+
+  &:last-child { border-bottom: none; }
+  &:hover      { background: #f8fafc; }
+}
+
+.pk-pr-icon {
+  color     : $blue;
+  font-size : 0.9rem;
+  flex-shrink: 0;
+  width     : 16px;
+  display   : flex;
+}
+
+.pk-pr-label {
+  font-size  : 0.72rem;
+  font-weight: 600;
+  color      : $muted;
+  min-width  : 90px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pk-pr-value {
+  font-size  : 0.82rem;
+  font-weight: 600;
+  color      : $text;
+  flex       : 1;
+  text-align : right;
+  word-break : break-all;
+}
+
+.pk-panel-footer {
+  padding    : 1rem 1.25rem;
+  border-top : 1px solid $border;
+  display    : flex;
+  flex-direction: column;
+  gap        : 0.6rem;
+}
+
+.pk-reserve-btn {
+  width           : 100%;
+  justify-content : center;
+  height          : 44px;
+  font-size       : 0.85rem;
+}
+
+.pk-reserved-msg {
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  gap             : 7px;
+  padding         : 0.7rem;
+  background      : #dcfce7;
+  border          : 1px solid #86efac;
+  border-radius   : 10px;
+  font-size       : 0.82rem;
+  font-weight     : 700;
+  color           : #16a34a;
+}
+
+.pk-panel-note {
+  display     : flex;
+  align-items : flex-start;
+  gap         : 5px;
+  font-size   : 0.7rem;
+  color       : $muted;
+  line-height : 1.5;
+  margin      : 0;
+
+  svg { flex-shrink: 0; margin-top: 2px; }
+}
+
+// ── Pulse animation ───────────────────────────────────────────
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1);   }
+  50%       { opacity: .5; transform: scale(1.3); }
+}

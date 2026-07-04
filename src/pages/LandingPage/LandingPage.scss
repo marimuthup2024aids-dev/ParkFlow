@@ -1,0 +1,620 @@
+// ============================================================
+//  LandingPage.scss — Sachin Hospital
+//  Rotating full-screen backgrounds · Colour-matched text
+//  Snow particles · Single brand navbar · WOW button
+// ============================================================
+
+$white   : #ffffff;
+$bg      : #010d1a;
+$navH    : 68px;
+$tickerH : 44px;
+
+// ── Page root ────────────────────────────────────────────────
+.landing-page {
+  position   : relative;
+  width      : 100%;
+  min-height : 100vh;
+  overflow   : hidden;
+  background : $bg;
+
+  // Transition fade overlay
+  &::after {
+    content        : '';
+    position       : fixed;
+    inset          : 0;
+    background     : $bg;
+    opacity        : 0;
+    z-index        : 900;
+    pointer-events : none;
+    transition     : opacity 0.7s ease;
+  }
+  &.transitioning::after { opacity: 1; pointer-events: all; }
+}
+
+// ── BACKGROUND SLIDES ────────────────────────────────────────
+.bg-slides {
+  position : fixed;
+  inset    : 0;
+  z-index  : 0;
+}
+
+.bg-slide {
+  position   : absolute;
+  inset      : 0;
+  opacity    : 0;
+  transition : opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+
+  &.active { opacity: 1; }
+
+  img {
+    width           : 100%;
+    height          : 100%;
+    object-fit      : cover;
+    object-position : center center;
+    display         : block;
+    transform       : scale(1.04);
+    transition      : transform 8s ease;
+    filter          : brightness(0.40) saturate(1.15) contrast(1.08);
+  }
+  &.active img { transform: scale(1); }
+
+  // Vignette / darkening overlay — unique per slide
+  .slide-overlay {
+    position : absolute;
+    inset    : 0;
+    z-index  : 1;
+  }
+}
+
+// Slide-specific overlay tints (match each BG mood)
+.slide-0 .slide-overlay {  // tech blue
+  background: linear-gradient(135deg,
+    rgba(0,8,40,0.72)  0%,
+    rgba(0,30,80,0.45) 50%,
+    rgba(0,8,40,0.78)  100%
+  );
+}
+.slide-1 .slide-overlay {  // circuit teal
+  background: linear-gradient(135deg,
+    rgba(0,20,30,0.72)  0%,
+    rgba(0,60,60,0.42)  50%,
+    rgba(0,20,30,0.78)  100%
+  );
+}
+.slide-2 .slide-overlay {  // digital blue
+  background: linear-gradient(135deg,
+    rgba(0,5,30,0.70)   0%,
+    rgba(0,20,70,0.40)  50%,
+    rgba(0,5,30,0.78)   100%
+  );
+}
+.slide-3 .slide-overlay {  // dark line
+  background: linear-gradient(135deg,
+    rgba(5,0,30,0.75)   0%,
+    rgba(20,0,60,0.42)  50%,
+    rgba(5,0,30,0.82)   100%
+  );
+}
+.slide-4 .slide-overlay {  // midnight navy
+  background: linear-gradient(135deg,
+    rgba(0,5,25,0.70)   0%,
+    rgba(0,10,50,0.38)  50%,
+    rgba(0,5,25,0.78)   100%
+  );
+}
+
+// Bottom fade always present
+.bg-slide::after {
+  content    : '';
+  position   : absolute;
+  inset      : 0;
+  z-index    : 2;
+  background : linear-gradient(
+    to bottom,
+    rgba(1,13,26,0.82)  0%,
+    rgba(1,13,26,0.15) 28%,
+    rgba(1,13,26,0.15) 68%,
+    rgba(1,13,26,0.90) 100%
+  );
+  pointer-events: none;
+}
+
+// ── PARTICLES (snow floats above slides) ─────────────────────
+// AnimatedBackground sits at z-index 0 normally;
+// we override it to sit above slides
+.animated-bg {
+  z-index : 4 !important;
+  background : transparent !important;
+  // Remove its own gradient — slides provide it
+  &::before { display: none !important; }
+  &::after  { display: none !important; }
+}
+
+// ── NAVBAR ───────────────────────────────────────────────────
+.top-navbar {
+  position        : fixed;
+  top             : 0; left: 0; right: 0;
+  z-index         : 80;
+  height          : $navH;
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  padding         : 0 clamp(1.25rem, 5vw, 3.5rem);
+  background      : rgba(1, 6, 18, 0.60);
+  backdrop-filter : blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom   : 1px solid rgba(255,255,255,0.07);
+
+  // ── Brand (left) ──
+  .nav-brand {
+    display        : flex;
+    align-items    : center;
+    gap            : 11px;
+    text-decoration: none;
+
+    .nav-icon {
+      width         : 40px;
+      height        : 40px;
+      border-radius : 10px;
+      display       : flex;
+      align-items   : center;
+      justify-content: center;
+      font-size     : 1.3rem;
+      flex-shrink   : 0;
+      background    : linear-gradient(135deg, rgba(0,229,255,0.25), rgba(0,85,255,0.30));
+      border        : 1px solid rgba(0,229,255,0.30);
+      box-shadow    : 0 0 18px rgba(0,229,255,0.25);
+    }
+
+    .brand-name {
+      font-family    : 'Montserrat', sans-serif;
+      font-weight    : 900;
+      font-size      : clamp(1.05rem, 2.8vw, 1.35rem);
+      letter-spacing : 3px;
+      text-transform : uppercase;
+      white-space    : nowrap;
+      // Colour morphs with slide via CSS variable
+      color          : var(--brand-color, #ffffff);
+      text-shadow    : var(--brand-glow, 0 0 24px rgba(0,229,255,0.5));
+      transition     : color 1.6s ease, text-shadow 1.6s ease;
+      line-height    : 1.1;
+
+      em {
+        font-style  : normal;
+        color       : var(--accent-color, #00e5ff);
+        transition  : color 1.6s ease;
+      }
+
+      small {
+        display       : block;
+        font-size     : 0.52rem;
+        font-weight   : 500;
+        letter-spacing: 4px;
+        color         : rgba(255,255,255,0.42);
+        margin-top    : 2px;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  // ── Book Parking / Appointment button (right) ──
+  .nav-book-btn {
+    position        : relative;
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 8px;
+    padding         : 0 1.4rem;
+    height          : 40px;
+    border-radius   : 50px;
+    border          : none;
+    outline         : none;
+    cursor          : pointer;
+    overflow        : hidden;
+    font-family     : 'Montserrat', sans-serif;
+    font-size       : 0.78rem;
+    font-weight     : 800;
+    letter-spacing  : 1.2px;
+    text-transform  : uppercase;
+    white-space     : nowrap;
+    flex-shrink     : 0;          // ← prevents width growth
+    color           : #010d1a;
+
+    background      : linear-gradient(110deg,
+      var(--accent-color, #00e5ff) 0%,
+      var(--accent-mid,   #00aaff) 50%,
+      var(--accent-btn,   #0055ff) 100%
+    );
+    box-shadow      : 0 0 22px rgba(0,229,255,0.50), 0 3px 14px rgba(0,85,255,0.35);
+    transition      : transform 0.25s ease, box-shadow 0.25s ease;
+
+    // Shimmer
+    &::before {
+      content   : '';
+      position  : absolute;
+      top: 0; left: -70%;
+      width: 50%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.30), transparent);
+      transform : skewX(-18deg);
+      transition: left 0.5s ease;
+      pointer-events: none;
+    }
+
+    // Pulse ring
+    &::after {
+      content       : '';
+      position      : absolute;
+      inset         : -4px;
+      border-radius : 50px;
+      border        : 1.5px solid rgba(0,229,255,0.4);
+      animation     : navBtnRing 2s ease infinite;
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform  : translateY(-2px) scale(1.04);
+      box-shadow : 0 0 40px rgba(0,229,255,0.75), 0 6px 20px rgba(0,85,255,0.5);
+      &::before  { left: 120%; }
+    }
+    &:active { transform: scale(0.97); }
+
+    .btn-icon  { font-size: 0.95rem; flex-shrink: 0; }
+    .btn-label { flex-shrink: 0; }
+  }
+}
+
+// ── TICKER BAR ───────────────────────────────────────────────
+.ticker-bar {
+  position  : fixed;
+  top       : $navH;
+  left: 0; right: 0;
+  z-index   : 79;
+  height    : $tickerH;
+  display   : flex;
+  align-items: center;
+  overflow  : hidden;
+  background: rgba(0,10,30,0.70);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+
+  .ticker-label {
+    flex-shrink : 0;
+    display     : flex;
+    align-items : center;
+    gap         : 6px;
+    padding     : 0 1.1rem;
+    height      : 100%;
+    background  : linear-gradient(110deg, var(--accent-color, #00e5ff), var(--accent-btn, #0055ff));
+    font-family : 'Montserrat', sans-serif;
+    font-size   : 0.58rem;
+    font-weight : 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color       : #010d1a;
+    position    : relative;
+    transition  : background 1.6s ease;
+
+    &::after {
+      content     : '';
+      position    : absolute;
+      right: -12px; top: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: #{$tickerH} 0 0 12px;
+      border-color: transparent transparent transparent var(--accent-color, #00e5ff);
+      transition  : border-color 1.6s ease;
+    }
+
+    .t-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #010d1a;
+      animation: tDotPulse 1.2s ease infinite;
+    }
+  }
+
+  .ticker-track {
+    flex: 1; overflow: hidden; height: 100%;
+    display: flex; align-items: center;
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+
+  .ticker-inner {
+    display: flex; align-items: center;
+    white-space: nowrap;
+    animation: tickerScroll 34s linear infinite;
+    padding-left: 1.5rem;
+    &:hover { animation-play-state: paused; }
+  }
+
+  .ticker-item {
+    display    : inline-flex;
+    align-items: center;
+    gap        : 8px;
+    padding    : 0 2rem;
+    font-family: 'Poppins', sans-serif;
+    font-size  : 0.78rem;
+    font-weight: 500;
+    color      : rgba(255,255,255,0.78);
+    border-right: 1px solid rgba(255,255,255,0.09);
+    &:last-child { border-right: none; }
+    .ti-icon { font-size: 0.9rem; flex-shrink: 0; }
+    .ti-hi   { color: var(--accent-color, #00e5ff); font-weight: 700; transition: color 1.6s ease; }
+  }
+}
+
+// ── HERO OVERLAY ─────────────────────────────────────────────
+.hero-overlay {
+  position       : relative;
+  z-index        : 10;
+  min-height     : 100vh;
+  padding-top    : #{$navH + $tickerH + 20px};
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  justify-content: center;
+  text-align     : center;
+  padding-left   : 1.5rem;
+  padding-right  : 1.5rem;
+  padding-bottom : 9rem;
+  gap            : 0;
+}
+
+// Trust badge
+.trust-badge {
+  display        : inline-flex;
+  align-items    : center;
+  gap            : 8px;
+  background     : rgba(0,229,255,0.08);
+  border         : 1px solid rgba(0,229,255,0.28);
+  border-radius  : 99px;
+  padding        : 0.3rem 1.1rem;
+  font-family    : 'Poppins', sans-serif;
+  font-size      : 0.7rem;
+  font-weight    : 700;
+  letter-spacing : 0.1em;
+  text-transform : uppercase;
+  color          : var(--accent-color, #00e5ff);
+  border-color   : var(--accent-color, #00e5ff);
+  background     : rgba(0,229,255,0.07);
+  margin-bottom  : 1.375rem;
+  transition     : color 1.6s ease, border-color 1.6s ease;
+  opacity        : 0;
+  animation      : fadeUp 0.7s 0.5s forwards;
+
+  .tb-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent-color, #00e5ff);
+    box-shadow: 0 0 10px var(--accent-color, #00e5ff);
+    animation: tDotPulse 1.5s ease infinite;
+    transition: background 1.6s ease, box-shadow 1.6s ease;
+  }
+}
+
+// Main heading
+.hero-heading {
+  font-family   : 'Montserrat', sans-serif;
+  font-weight   : 900;
+  font-size     : clamp(2.5rem, 7vw, 5.5rem);
+  line-height   : 1.07;
+  letter-spacing: -0.5px;
+  color         : #ffffff;
+  margin-bottom : 1.25rem;
+  text-shadow   :
+    0 2px 50px rgba(0,0,0,0.9),
+    0 0 80px var(--heading-glow, rgba(0,229,255,0.18));
+  opacity       : 0;
+  animation     : fadeUp 0.85s 0.7s forwards;
+  max-width     : 860px;
+  transition    : text-shadow 1.6s ease;
+
+  .line-grad {
+    background              : linear-gradient(100deg,
+      var(--grad-start, #00e5ff) 0%,
+      var(--grad-mid,   #80eeff) 45%,
+      var(--grad-end,   #0055ff) 100%
+    );
+    -webkit-background-clip : text;
+    -webkit-text-fill-color : transparent;
+    background-clip         : text;
+    transition              : background 1.6s ease;
+  }
+}
+
+// Sub-heading — removed the long paragraph, just a clean one-liner
+.hero-sub {
+  font-family   : 'Poppins', sans-serif;
+  font-size     : clamp(1rem, 2.2vw, 1.2rem);
+  color         : rgba(255,255,255,0.60);
+  line-height   : 1.75;
+  max-width     : 580px;
+  margin-bottom : 2.5rem;
+  opacity       : 0;
+  animation     : fadeUp 0.75s 0.9s forwards;
+  text-shadow   : 0 1px 16px rgba(0,0,0,0.8);
+}
+
+// Slide counter dots
+.slide-dots {
+  display        : flex;
+  gap            : 8px;
+  margin-bottom  : 2rem;
+  opacity        : 0;
+  animation      : fadeUp 0.6s 1.1s forwards;
+
+  .dot {
+    width        : 28px;
+    height       : 4px;
+    border-radius: 99px;
+    background   : rgba(255,255,255,0.22);
+    cursor       : pointer;
+    transition   : background 0.4s ease, width 0.4s ease;
+    border       : none;
+    outline      : none;
+    padding      : 0;
+
+    &.active {
+      width      : 44px;
+      background : var(--accent-color, #00e5ff);
+      box-shadow : 0 0 12px var(--accent-color, #00e5ff);
+    }
+  }
+}
+
+// ── WELCOME / BOOK BUTTON ─────────────────────────────────────
+.welcome-wrap {
+  position  : fixed;
+  bottom    : 2.75rem;
+  left      : 50%;
+  transform : translateX(-50%);
+  z-index   : 30;
+  display   : flex;
+  flex-direction: column;
+  align-items: center;
+  gap       : 10px;
+  opacity   : 0;
+  animation : fadeUp 0.8s 1.3s forwards;
+
+  .w-hint {
+    font-family    : 'Poppins', sans-serif;
+    font-size      : 0.65rem;
+    color          : rgba(255,255,255,0.30);
+    letter-spacing : 0.18em;
+    text-transform : uppercase;
+  }
+}
+
+.welcome-btn {
+  position        : relative;
+  display         : inline-flex;
+  align-items     : center;
+  justify-content : center;
+  gap             : 10px;
+  width           : clamp(260px, 46vw, 340px);
+  height          : 68px;
+  border-radius   : 50px;
+  border          : none;
+  outline         : none;
+  cursor          : pointer;
+  overflow        : hidden;
+  font-family     : 'Montserrat', sans-serif;
+  font-size       : clamp(0.9rem, 2vw, 1.2rem);
+  font-weight     : 900;
+  letter-spacing  : 4px;
+  text-transform  : uppercase;
+  color           : #010d1a;
+
+  background      : linear-gradient(110deg,
+    var(--accent-color, #00e5ff) 0%,
+    var(--accent-mid,   #00b8ff) 48%,
+    var(--accent-btn,   #0055ff) 100%
+  );
+  background-size : 200% 100%;
+  background-position: left;
+  transition      : background 1.6s ease;
+
+  box-shadow:
+    0 0 40px rgba(0,229,255,0.55),
+    0 4px 20px rgba(0,85,255,0.38),
+    inset 0 1px 0 rgba(255,255,255,0.28);
+
+  // Heartbeat — shrink / stretch
+  animation: btnHeartbeat 2.2s ease-in-out infinite;
+
+  // Shimmer
+  &::before {
+    content   : '';
+    position  : absolute;
+    top: 0; left: -80%;
+    width: 55%; height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.32) 50%, transparent 100%);
+    transform : skewX(-18deg);
+    transition: left 0.55s ease;
+  }
+
+  // Outer pulse ring
+  &::after {
+    content       : '';
+    position      : absolute;
+    inset         : -5px;
+    border-radius : 55px;
+    border        : 2px solid rgba(0,229,255,0.35);
+    animation     : ringExpand 2.2s ease-in-out infinite;
+    pointer-events: none;
+    border-color  : var(--accent-color, #00e5ff);
+    transition    : border-color 1.6s ease;
+  }
+
+  &:hover {
+    animation      : none;
+    transform      : translateY(-5px) scale(1.08);
+    background-position: right;
+    box-shadow:
+      0 0 72px rgba(0,229,255,0.92),
+      0 0 140px rgba(0,229,255,0.30),
+      0 12px 36px rgba(0,85,255,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+    &::before { left: 120%; }
+    &::after  { animation: none; opacity: 0; }
+  }
+  &:active { transform: translateY(-2px) scale(1.03); }
+
+  .btn-arrow {
+    display   : inline-flex;
+    font-size : 1rem;
+    transition: transform 0.3s;
+  }
+  &:hover .btn-arrow { transform: translateX(6px); }
+
+  .ripple {
+    position      : absolute;
+    border-radius : 50%;
+    background    : rgba(255,255,255,0.36);
+    transform     : scale(0);
+    pointer-events: none;
+    animation     : rippleOut 0.65s ease-out;
+  }
+}
+
+// ── KEYFRAMES ────────────────────────────────────────────────
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes tDotPulse {
+  0%,100% { opacity:1; transform:scale(1);    }
+  50%      { opacity:.4; transform:scale(1.2); }
+}
+@keyframes navBtnRing {
+  0%   { transform: scale(1);    opacity: .5; }
+  60%  { transform: scale(1.14); opacity: 0;  }
+  100% { transform: scale(1);    opacity: 0;  }
+}
+@keyframes btnHeartbeat {
+  0%   { transform: scale(1);    box-shadow: 0 0 36px rgba(0,229,255,.55), 0 4px 18px rgba(0,85,255,.35); }
+  28%  { transform: scale(1.07); box-shadow: 0 0 64px rgba(0,229,255,.88), 0 6px 26px rgba(0,85,255,.55); }
+  55%  { transform: scale(0.96); box-shadow: 0 0 22px rgba(0,229,255,.36), 0 2px 10px rgba(0,85,255,.20); }
+  100% { transform: scale(1);    box-shadow: 0 0 36px rgba(0,229,255,.55), 0 4px 18px rgba(0,85,255,.35); }
+}
+@keyframes ringExpand {
+  0%   { transform: scale(1);    opacity: .55; }
+  65%  { transform: scale(1.16); opacity: 0;   }
+  100% { transform: scale(1);    opacity: 0;   }
+}
+@keyframes rippleOut {
+  to { transform: scale(5); opacity: 0; }
+}
+
+// ── RESPONSIVE ───────────────────────────────────────────────
+@media (max-width: 600px) {
+  .hero-heading { font-size: clamp(2rem, 9vw, 3rem); }
+  .welcome-btn  { height: 60px; letter-spacing: 3px; width: clamp(220px, 85vw, 300px); }
+  .ticker-item  { padding: 0 1.25rem; font-size: 0.73rem; }
+  .top-navbar   { padding: 0 1.25rem; }
+  .nav-book-btn .btn-divider { display: none; }
+}
